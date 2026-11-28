@@ -29,6 +29,49 @@ if ($payload.PSObject.Properties.Name -contains "toolCall" -and $payload.toolCal
     $toolName = [string]$payload.toolCall.name
 }
 $argsObj = if ($payload.toolCall -and ($payload.toolCall.PSObject.Properties.Name -contains "args")) { $payload.toolCall.args } else { $null }
+$cwd = if ($payload.PSObject.Properties.Name -contains "cwd" -and $payload.cwd) { [string]$payload.cwd } else { "" }
+
+# 0. FORCE_ASK: Pre-PR Issue Linkage & Conventional Title check on 'gh pr create'
+if ($toolName -eq "run_command" -and $argsObj) {
+    $cmd = ""
+    foreach ($k in @("CommandLine", "commandLine", "command")) {
+        if ($argsObj.PSObject.Properties.Name -contains $k -and $argsObj.$k) {
+            $cmd = [string]$argsObj.$k
+            break
+        }
+    }
+
+    if (-not [string]::IsNullOrWhiteSpace($cmd) -and ($cmd -match '(?i)(?:\bgh(?:\.exe)?|gh\.exe")\s+pr\s+create\b')) {
+        $convPattern = '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._-]+\))?!?: .{3,}'
+        $issueRefPattern = '(?i)(closes|fixes|resolves|refs)\s+#[0-9]+'
+
+        if ($cmd -match '(?i)(?:\s-t|\s--title)(?:=|\s+)(?:"([^"]+)"|''([^'']+)''|(\S+))') {
+            $prTitle = if ($Matches[1]) { $Matches[1] } elseif ($Matches[2]) { $Matches[2] } else { $Matches[3] }
+            if ($prTitle.Trim() -notmatch $convPattern) {
+                Emit-Decision -Decision "force_ask" -Reason "KASS POLICY WARNING (pr-policy.yml): PR title '$($prTitle.Trim())' violates Conventional Commits (<type>(<scope>): <description>). Approve explicitly only if overriding."
+            }
+        }
+
+        $bodyText = $null
+        if ($cmd -match '(?i)(?:\s-b|\s--body)(?:=|\s+)(?:"([^"]*)"|''([^'']*)''|(\S+))') {
+            $bodyText = if ($null -ne $Matches[1]) { $Matches[1] } elseif ($null -ne $Matches[2]) { $Matches[2] } else { $Matches[3] }
+        } elseif ($cmd -match '(?i)(?:\s-F|\s--body-file)(?:=|\s+)(?:"([^"]+)"|''([^'']+)''|(\S+))') {
+            $bodyFile = if ($Matches[1]) { $Matches[1] } elseif ($Matches[2]) { $Matches[2] } else { $Matches[3] }
+            $resolvedBodyFile = if ([System.IO.Path]::IsPathRooted($bodyFile) -or [string]::IsNullOrWhiteSpace($cwd)) { $bodyFile } else { Join-Path $cwd $bodyFile }
+            if (Test-Path $resolvedBodyFile) {
+                $bodyText = Get-Content -Path $resolvedBodyFile -Raw
+            }
+        }
+
+        if ($null -eq $bodyText) {
+            Emit-Decision -Decision "force_ask" -Reason "KASS POLICY WARNING (pr-policy.yml): 'gh pr create' invoked without --body or --body-file containing a linked GitHub Issue (e.g., 'Closes #12'). Create/verify the Issue first (Skill 05) and fill .github/pull_request_template.md."
+        } elseif ($bodyText -notmatch $issueRefPattern) {
+            Emit-Decision -Decision "force_ask" -Reason "KASS POLICY WARNING (pr-policy.yml): PR body is missing a linked GitHub Issue reference ('Closes #N', 'Fixes #N', 'Resolves #N', or 'Refs #N'), which will fail CI policy-gates. Approve explicitly only if overriding."
+        }
+    }
+
+    Emit-Decision -Decision "allow"
+}
 
 if ($toolName -notin @("edit_file", "write_file") -or -not $argsObj) {
     Emit-Decision -Decision "allow"
