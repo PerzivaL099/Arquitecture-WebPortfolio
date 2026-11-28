@@ -20,6 +20,7 @@ Before modifying a subsystem, read its corresponding specification or ADR:
 - Requirements & RTM (`02`): `/docs/PRD.md` & `/docs/requirements/requirements-analysis.md`
 - System Design & C4 (`03`): `/docs/architecture/system-design.md`
 - Supabase Schema & RLS (`03`): `/docs/database/supabase-schema-rls.md`
+- Roadmap & Sprint 1 Plan (`04`/`05`): `/docs/planning/roadmap.md` & `/docs/planning/sprint-1-plan.md`
 - Kickoff Checklist: `/docs/project-kickoff.md`
 - Governance & principles: `/docs/adr/ADR-000-governance.md`
 - Frontend, magazine spread & Vercel: `/docs/adr/ADR-001-frontend-hosting.md`
@@ -31,11 +32,12 @@ Before modifying a subsystem, read its corresponding specification or ADR:
 - Playwright E2E, Lighthouse CI & GitHub Actions cron ops: `/docs/adr/ADR-007-qa-ci-ops.md`
 
 ## Active SDLC State & Handoff Memory
-> **Full plan:** Read `/docs/planning/sdlc-starting-skill-plan.md` and `/knowledge/SDLC-LIFECYCLE.md` before starting Phase 2.
+> **Full plan:** Read `/docs/planning/roadmap.md`, `/docs/planning/sprint-1-plan.md`, and `/knowledge/SDLC-LIFECYCLE.md` before starting Sprint 1.
 
-- **Completed:**
-  - `00-agent-setup` (merged via PR #1 & PR #4; `gh` CLI authenticated and all 20 SDLC labels seeded)
+- **Completed (Define Stage 100% Complete):**
+  - `00-agent-setup` (PR #1 & PR #4; `gh` CLI authenticated and all 20 SDLC labels seeded)
   - `01-requirements-gathering` (`docs/PRD.md` with MoSCoW scope & DoD)
-  - `02-requirements-analysis` (`docs/requirements/requirements-analysis.md` — unified `FR-001`–`FR-024`, `NFR-001`–`NFR-014`, conflict analysis, INVEST stories + Gherkin ACs, RTM)
-  - `03-software-architecture` (`ADR-000`–`ADR-007` normalized to kebab-case, unified in English, and `Accepted`; `docs/architecture/system-design.md`; `docs/database/supabase-schema-rls.md`; `docs/project-kickoff.md`)
-- **Next Recommended Skills:** **`04-project-planning`** + **`05-ticket-management`** (author `docs/planning/roadmap.md` for M1–M5 on an 8–12 h/week solo cadence, create GitHub Milestones M1–M5 and INVEST backlog Issues via `gh`, and configure the GitHub Projects Kanban board), followed by M1 (`12-test-strategy` + `14-cicd-pipelines` + Next.js scaffold).
+  - `02-requirements-analysis` (`docs/requirements/requirements-analysis.md` — `FR-001`–`FR-024`, `NFR-001`–`NFR-014`, Gherkin ACs, RTM; PR #6)
+  - `03-software-architecture` (`ADR-000`–`ADR-007` Accepted in English; `docs/architecture/system-design.md`; `docs/database/supabase-schema-rls.md`; `docs/project-kickoff.md`; PR #6)
+  - `04-project-planning` & `05-ticket-management` (GitHub Milestones M1–M5, 15 INVEST Issues `#8`–`#22`, `docs/planning/roadmap.md`, `docs/planning/sprint-1-plan.md`; Issue #7)
+- **Next Recommended Work (Sprint 1 / Milestone M1):** Start with **Issue `#8`** (`06-implementation-planning` → `07-code-implementation` Next.js App Router + Tailwind + TypeScript scaffold), followed by **Issue `#9`** (`12-test-strategy` + Playwright/Lighthouse harnesses) and **Issue `#10`** (`14-cicd-pipelines` `ci.yml`, `lighthouse.yml`, `supabase-keepalive.yml`, `supabase-backup.yml`).

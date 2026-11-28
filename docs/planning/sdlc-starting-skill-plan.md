@@ -13,8 +13,8 @@
 | **`01-requirements-gathering`** | **Done** | `docs/PRD.md` cleaned (stray lines 1-5 removed) and finalized with MoSCoW Scope Boundary (§6.1) and Project DoD (§6.2). |
 | **`02-requirements-analysis`** | **Done (Issue #5)** | `docs/requirements/requirements-analysis.md` consolidates `FR-001`–`FR-024`, `NFR-001`–`NFR-014`, 6 conflict/gap resolutions, INVEST user stories (`US-01`–`US-08`) with BDD/Gherkin ACs, and full RTM. |
 | **`03-software-architecture`** | **Done (Issue #5)** | All 8 ADRs renamed to canonical kebab-case (`ADR-000`–`ADR-007`), `ADR-002` translated to English, `ADR-001`–`007` promoted to `Accepted`, markdown escapes cleaned, and `docs/architecture/system-design.md`, `docs/database/supabase-schema-rls.md`, and `docs/project-kickoff.md` authored. |
-| **`04-project-planning`** | **Next Up (Phase 2)** | Author `docs/planning/roadmap.md` covering M1–M5 on an 8–12 h/week solo cadence with effort estimates. |
-| **`05-ticket-management`** | **Ready for Phase 2** | `gh` CLI (`v2.106.0`) is installed & authenticated, and all 20 standardized SDLC labels are seeded. Next: create Milestones M1–M5, INVEST backlog Issues, and GitHub Projects Kanban board. |
+| **`04-project-planning`** | **Done (Issue #7)** | Authored [`docs/planning/roadmap.md`](./roadmap.md) (M1–M5 on 8–12 h/week cadence, 56 pts, critical-path graph) and [`docs/planning/sprint-1-plan.md`](./sprint-1-plan.md). |
+| **`05-ticket-management`** | **Done (Issue #7)** | `gh` CLI (`v2.106.0`) authenticated, all 20 SDLC labels seeded, GitHub Milestones M1–M5 (`#1`–`#5`) and 15 INVEST Issues (`#8`–`#22`) created. *(Optional: run `gh auth refresh -s project` to create GitHub Projects Kanban board.)* |
 
 ---
 

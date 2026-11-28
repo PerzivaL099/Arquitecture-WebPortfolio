@@ -35,8 +35,8 @@
 - [x] **GitHub CLI (`gh`) installed & authenticated** (`v2.106.0`).
 - [x] **Standardized SDLC labels seeded:** All 20 `type:*`, `priority:*`, `status:*`, `size:*` labels live on GitHub.
 - [ ] **Branch Protection on `main` enabled in GitHub Settings:** Require PR + passing `policy-gates` (and `ci.yml` once M1 lands). *(Manual GitHub UI check for repo owner)*
-- [ ] **Milestones M1–M5 & INVEST Backlog Issues created (`Phase 2: 04-project-planning` + `05-ticket-management`).**
-- [ ] **GitHub Projects Kanban board configured (`Backlog` → `Ready` → `In Progress` → `In Review` → `Done`).**
+- [x] **Milestones M1–M5 & INVEST Backlog Issues created (`Phase 2: 04-project-planning` + `05-ticket-management`):** Milestones `#1`–`#5`, 15 INVEST Issues (`#8`–`#22`), [`docs/planning/roadmap.md`](./planning/roadmap.md), and [`docs/planning/sprint-1-plan.md`](./planning/sprint-1-plan.md).
+- [ ] **GitHub Projects Kanban board configured (`Backlog` → `Ready` → `In Progress` → `In Review` → `Done`):** Run `gh auth refresh -s project` + `gh project create` (or enable via GitHub **Projects** tab — see [`docs/planning/roadmap.md`](./planning/roadmap.md) §6).
 
 ---
 
