@@ -8,11 +8,17 @@
 
 | Path | Purpose |
 | :--- | :--- |
+| [`SDLC-LIFECYCLE.md`](./SDLC-LIFECYCLE.md) | **Start here:** End-to-end visual lifecycle map, Phase → Skill (`00`–`16`) matrix, and exact `git`/`gh` commands |
+| [`SDLC-CHANGELOG.md`](./SDLC-CHANGELOG.md) | Versioned upgrade & modification log of the global `agent-sdlc-brain` methodology |
 | [`policies/GEMINI.md`](./policies/GEMINI.md) | Universal engineering identity, 6 Core SDLC Principles, Quality Bar, and GitHub Rules |
 | [`policies/AGENTS.md`](./policies/AGENTS.md) | Mandatory SDLC decision tree mapping scenarios to skills `00`–`16` |
 | [`skills/`](./skills/) | Complete catalog of all **17 SDLC skills** (`00-agent-setup` … `16-documentation`), templates, references, and scripts |
 | [`checklists/`](./checklists/) | 5 mandatory gate checklists (`new-project-kickoff`, `feature-lifecycle`, `pre-merge`, `pre-deployment`, `post-mortem`) |
 | Root [`GEMINI.md`](../GEMINI.md) | Project Kass rules: ADR 000's 6 Engineering Filters, 4 Hard Operational Guardrails, and ADR 007 SDET gates |
+| Root [`CHANGELOG.md`](../CHANGELOG.md) | Project Kass system-wide upgrade & modification log (app, ADRs, infra, governance) |
+
+> **Golden Rule (Prevents CI Policy Blockers):**
+> Always follow **Issue (`05`) → Plan (`06`) → Branch (`13`) → Code & Tests (`07`, `09`–`12`) → PR with `Closes #<N>` (`08`, `13`)**. Run `gh issue create` (or verify `#<N>` via `gh issue view`) *before* creating a branch or opening a PR.
 
 > **How discovery works without duplication:**
 > Your machine's global **`agent-sdlc-brain`** plugin (`~/.gemini/config/plugins/agent-sdlc-brain/`) automatically activates all 17 skills and global hooks in Antigravity. Keeping this copy inside `knowledge/` makes the full methodology transparent, version-controlled, and handoff-ready for Kass's future engineers without causing duplicate skill registrations.
@@ -65,6 +71,6 @@
 | Layer | Mechanism | What It Enforces |
 | :--- | :--- | :--- |
 | **1. Always-On Rules** | Global `agent-sdlc-brain` + Root [`GEMINI.md`](../GEMINI.md) | SDLC workflow, ADR 000 filters, 4 Hard Guardrails |
-| **2. Antigravity Hooks** | Global `hooks.json` + [`.agents/hooks.json`](../.agents/hooks.json) | **Hard `deny`**: live secrets. **Interactive `force_ask`** (overrideable): commits on `main`, non-Conventional Commits, force pushes, `/qr` `301` redirects, `supabase.storage.from(...)` |
+| **2. Antigravity Hooks** | Global `hooks.json` + [`.agents/hooks.json`](../.agents/hooks.json) | **Hard `deny`**: live secrets. **Interactive `force_ask`** (overrideable): commits on `main`, non-Conventional Commits, force pushes, `gh pr create` missing `Closes #<N>` or valid title, `/qr` `301` redirects, `supabase.storage.from(...)` |
 | **3. Local Git Hooks** | [`.githooks/`](../.githooks/) (`core.hooksPath = .githooks`) | Enforces branch & Conventional Commit rules for both AI and humans (`ALLOW_MAIN_COMMIT=1` for deliberate overrides) |
 | **4. GitHub Gates** | [`.github/`](../.github/) templates + `pr-policy.yml` | PR title format, linked Issue (`Closes #N`), static scan for `/qr` `301` & `supabase.storage.from` |

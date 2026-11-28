@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
     [string]$ProjectPath,
@@ -106,12 +106,49 @@ if ($Force -or -not (Test-Path $KnowledgeReadmePath) -or ((Get-Item $KnowledgeRe
     Write-Utf8LfFile -Path $KnowledgeReadmePath -Content $renderedReadme
 }
 
+# Scaffold knowledge/SDLC-LIFECYCLE.md
+$LifecycleTemplatePath = Join-Path $TemplatesDir "sdlc-lifecycle-template.md"
+$KnowledgeLifecyclePath = Join-Path $KnowledgeRoot "SDLC-LIFECYCLE.md"
+if ((Test-Path $LifecycleTemplatePath) -and ($Force -or -not (Test-Path $KnowledgeLifecyclePath) -or ((Get-Item $KnowledgeLifecyclePath).Length -eq 0))) {
+    $lifecycleTemplate = Get-Content -Path $LifecycleTemplatePath -Raw
+    $renderedLifecycle = $lifecycleTemplate.Replace("[PROJECT_NAME]", $ProjectName).Replace("[STACK_SUMMARY]", $StackSummary)
+    Write-Utf8LfFile -Path $KnowledgeLifecyclePath -Content $renderedLifecycle
+}
+
+# Copy global SDLC brain CHANGELOG.md -> knowledge/SDLC-CHANGELOG.md
+$BrainChangelogCandidates = @(
+    (Join-Path $BrainRoot "CHANGELOG.md"),
+    (Join-Path $BrainRoot "policies\CHANGELOG.md")
+)
+$BrainChangelogSrc = $BrainChangelogCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if ($BrainChangelogSrc) {
+    Copy-Item -Path $BrainChangelogSrc -Destination (Join-Path $KnowledgeRoot "SDLC-CHANGELOG.md") -Force
+}
+
 # 2. Scaffold root GEMINI.md if missing or empty (or -Force)
 $ProjectGeminiPath = Join-Path $ResolvedProject "GEMINI.md"
 if ($Force -or -not (Test-Path $ProjectGeminiPath) -or ((Get-Item $ProjectGeminiPath).Length -eq 0)) {
     $geminiTemplate = Get-Content -Path (Join-Path $TemplatesDir "project-gemini-template.md") -Raw
     $renderedGemini = $geminiTemplate.Replace("[PROJECT_NAME]", $ProjectName).Replace("[STACK_SUMMARY]", $StackSummary)
     Write-Utf8LfFile -Path $ProjectGeminiPath -Content $renderedGemini
+}
+
+# Scaffold root CHANGELOG.md if missing
+$ProjectChangelogPath = Join-Path $ResolvedProject "CHANGELOG.md"
+if (-not (Test-Path $ProjectChangelogPath)) {
+    $today = Get-Date -Format "yyyy-MM-dd"
+    $changelogStub = @"
+# Changelog — $ProjectName
+
+> Tracks all system-wide upgrades, feature additions, architectural changes (ADRs), and governance modifications.
+> Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Bootstrapped AI SDLC governance (`knowledge/`, `GEMINI.md`, `.githooks/`, `.github/workflows/pr-policy.yml`) on $today.
+"@
+    Write-Utf8LfFile -Path $ProjectChangelogPath -Content $changelogStub
 }
 
 # 3. Repo-native Git hooks (.githooks/)

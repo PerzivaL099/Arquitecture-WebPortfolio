@@ -8,11 +8,17 @@
 
 | Folder / File | Purpose |
 | :--- | :--- |
+| [`SDLC-LIFECYCLE.md`](./SDLC-LIFECYCLE.md) | **Start here:** End-to-end visual lifecycle map, Phase → Skill (`00`–`16`) matrix, and exact `git`/`gh` commands |
+| [`SDLC-CHANGELOG.md`](./SDLC-CHANGELOG.md) | Versioned upgrade & modification log of the global `agent-sdlc-brain` methodology |
 | [`policies/GEMINI.md`](./policies/GEMINI.md) | Master always-on engineering identity, 6 Core SDLC Principles, Quality Bar, and GitHub Rules |
 | [`policies/AGENTS.md`](./policies/AGENTS.md) | Mandatory SDLC decision tree mapping every scenario to the exact skills and checklists |
 | [`skills/`](./skills/) | All **17 SDLC skills** (`00-agent-setup` … `16-documentation`) with templates, references, and scripts |
 | [`checklists/`](./checklists/) | 5 mandatory gate checklists (`new-project-kickoff`, `feature-lifecycle`, `pre-merge`, `pre-deployment`, `post-mortem`) |
 | Root [`GEMINI.md`](../GEMINI.md) | Project-specific architecture guardrails, ADRs, and local verification gates (highest precedence) |
+| Root [`CHANGELOG.md`](../CHANGELOG.md) | Project-wide system upgrade & modification log (code, ADRs, infra, governance) |
+
+> **Golden Rule (Prevents CI Policy Blockers):**
+> Always follow **Issue (`05`) → Plan (`06`) → Branch (`13`) → Code & Tests (`07`, `09`–`12`) → PR with `Closes #<N>` (`08`, `13`)**. Never open a PR before creating or confirming its GitHub Issue with `gh issue create` / `gh issue view`.
 
 > **Why `knowledge/` instead of `.agents/skills/`?**
 > Your machine's global **`agent-sdlc-brain`** plugin already registers all 17 skills automatically in Antigravity. Keeping them under `knowledge/` gives human developers, reviewers, and any AI tool complete repository-local documentation without duplicating skill registrations.

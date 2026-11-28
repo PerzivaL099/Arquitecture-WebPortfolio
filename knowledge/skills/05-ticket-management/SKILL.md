@@ -81,6 +81,29 @@ When opening a Pull Request, use GitHub keywords in the PR description to automa
 - `Fixes #[issue-number]`
 - `Resolves #[issue-number]`
 
+## Executing with GitHub CLI (`gh`)
+
+Always create and verify the GitHub Issue **before** creating a Git branch or opening a PR:
+
+1. **Verify authentication:**
+   ```bash
+   gh auth status
+   ```
+2. **Confirm or seed the standardized label taxonomy:**
+   ```bash
+   gh label list --limit 50
+   # If SDLC labels are missing, create type:*, priority:*, status:*, and size:* labels with:
+   gh label create "type: feature" --color 0E8A16 --description "New feature or capability" --force
+   ```
+3. **Create the issue and capture its exact number `#<N>`:**
+   ```bash
+   gh issue create \
+     --title "feat(scope): short description" \
+     --label "type: feature" --label "priority: high" --label "size: m" \
+     --body-file issue-body.md
+   ```
+   > **Important:** GitHub shares a single sequence across Issues and Pull Requests. Never assume an uncreated issue will be `#1` — always run `gh issue create` first and use the returned `#<N>` in your branch name (`feat/<N>-<slug>`) and PR description (`Closes #<N>`).
+
 ## Milestones and Projects
 
 - **Projects Column Management**: Update the issue's project status as work progresses. Automate this via GitHub Actions if possible (e.g., move to "In Review" when PR opens).

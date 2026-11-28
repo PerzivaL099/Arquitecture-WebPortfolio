@@ -24,7 +24,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 1: Ideation & Scoping
+## Phase 1: Ideation & Scoping (`Skill 01` & `Skill 02`)
 
 > *Validate the idea before investing any implementation time.*
 
@@ -39,7 +39,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 2: GitHub Issue Creation
+## Phase 2: GitHub Issue Creation (`Skill 05: ticket-management`)
 
 > *The GitHub Issue is the authoritative record of this feature. Take the time to fill it out properly.*
 
@@ -66,7 +66,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 3: Link to GitHub Project Board
+## Phase 3: Link to GitHub Project Board (`Skill 04` & `Skill 05`)
 
 - [ ] **Add the issue to the GitHub Project board**
 - [ ] **Move to the correct column**:
@@ -77,7 +77,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 4: Implementation Planning
+## Phase 4: Implementation Planning (`Skill 06: implementation-planning`)
 
 > *Design the implementation approach before writing a single line of code.*
 
@@ -108,7 +108,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 5: Branch Creation
+## Phase 5: Branch Creation (`Skill 13: git-workflow`)
 
 - [ ] **Ensure your local `main` is up to date**: `git pull origin main`
 - [ ] **Create a feature branch from `main`**: `git checkout -b feat/[issue-number]-[short-description]`
@@ -124,7 +124,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 6: Code Implementation
+## Phase 6: Code Implementation (`Skill 07: code-implementation`)
 
 > *Write clean, well-structured code that you'd be proud to have reviewed by anyone.*
 
@@ -148,7 +148,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 7: Tests Written
+## Phase 7: Tests Written (`Skills 09–12: Testing`)
 
 > *Tests are not optional. A feature without tests is not done.*
 
@@ -172,7 +172,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 8: Pre-PR Self Review
+## Phase 8: Pre-PR Self Review (`Skill 08: code-review`)
 
 > *Be your own first reviewer. Catch issues before asking someone else to look.*
 
@@ -186,7 +186,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 9: Pull Request Creation
+## Phase 9: Pull Request Creation (`Skill 13: git-workflow`)
 
 - [ ] **Ensure branch is up to date with `main`**: `git fetch origin && git rebase origin/main`
 - [ ] **Resolve any merge conflicts** — Never leave conflict markers in committed code
@@ -208,7 +208,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 10: CI/CD Passes
+## Phase 10: CI/CD Passes (`Skill 14: cicd-pipelines`)
 
 - [ ] **All CI checks are green** — No failures allowed
   - [ ] Lint check passing
@@ -222,7 +222,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 11: Code Review
+## Phase 11: Code Review (`Skill 08: code-review`)
 
 - [ ] **Reviewer(s) have been assigned** and notified
 - [ ] **All review comments addressed**:
@@ -235,7 +235,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 12: Merge & Close Issue
+## Phase 12: Merge & Close Issue (`Skill 13` & `Skill 05`)
 
 - [ ] **Final CI check is green** (re-run if the branch has been updated since last green run)
 - [ ] **Merge the PR** using the project's configured merge strategy (squash, rebase, or merge commit)
@@ -248,7 +248,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 13: Deploy
+## Phase 13: Deploy (`Skill 15: deployment`)
 
 > *Run through the pre-deployment-checklist.md before deploying.*
 
@@ -260,7 +260,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 14: Verify in Production
+## Phase 14: Verify in Production (`Skill 15: deployment`)
 
 - [ ] **Run smoke tests against production** — Hit the key endpoints/flows that were changed
 - [ ] **Verify acceptance criteria are met in production** — Walk through each acceptance criterion against the live system
@@ -271,7 +271,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 15: Documentation
+## Phase 15: Documentation (`Skill 16: documentation`)
 
 - [ ] **README updated** (if the feature changes how the project is used, set up, or configured)
 - [ ] **API documentation updated** (if new endpoints were added or existing ones changed)
@@ -287,7 +287,7 @@ Deployed:     [YYYY-MM-DD]
 
 ---
 
-## Phase 16: Update CHANGELOG
+## Phase 16: Update CHANGELOG (`Skill 16: documentation`)
 
 - [ ] **Update `CHANGELOG.md`** following the Keep a Changelog format (https://keepachangelog.com/)
 - [ ] **Add the entry under `## [Unreleased]`** (or the appropriate version section if releasing now):

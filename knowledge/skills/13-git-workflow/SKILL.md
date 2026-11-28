@@ -15,15 +15,16 @@ GitHub Flow is a simple, continuous-delivery friendly strategy:
 - Process: Branch → Commit → Open PR → Review → Merge → Deploy.
 
 ## 2. Branch Naming Conventions
-Always format branches exactly as follows:
-- Feature: `feature/<issue-number>-<short-description>`
-- Bugfix: `bugfix/<issue-number>-<short-description>`
+Always format branches with a verified GitHub Issue number (no unlinked work — matches `AGENTS.md` and `.github/workflows/pr-policy.yml`):
+- Feature: `feat/<issue-number>-<short-description>` (or `feature/<issue-number>-<short-description>`)
+- Bugfix: `fix/<issue-number>-<short-description>` (or `bugfix/<issue-number>-<short-description>`)
 - Hotfix: `hotfix/<issue-number>-<short-description>`
-- Chore: `chore/<short-description>` (if no issue linked)
-- Release: `release/<version>` (if doing explicit versioning)
-- Docs: `docs/<short-description>`
+- Chore: `chore/<issue-number>-<short-description>`
+- Refactor: `refactor/<issue-number>-<short-description>`
+- Docs: `docs/<issue-number>-<short-description>`
+- Release: `release/<version>` (versioned release cutover only)
 
-*Ensure description is lowercase, hyphen-separated.*
+*Ensure description is lowercase, hyphen-separated. Never guess an issue number — create or verify the GitHub Issue first via Skill `05-ticket-management` (`gh issue create` / `gh issue view <N>`).*
 
 ## 3. Git Worktrees
 Use `git worktree` when handling multiple tasks simultaneously (e.g., stopping feature work to address an urgent hotfix).
@@ -38,15 +39,17 @@ Use `git worktree` when handling multiple tasks simultaneously (e.g., stopping f
 
 ## 5. PR Workflow
 Execute this sequence when completing a task:
-1. Ensure you are on the correct branch.
-2. Commit all changes cleanly.
-3. Push branch to remote and open a **Draft PR** early if work spans multiple sessions.
-4. Populate the `.github/pull_request_template.md` fully.
-5. Mark as **Ready for Review** when complete.
-6. Address any feedback (pushing new commits or amending).
-7. Decide on merge strategy (usually **Squash and Merge** for features).
-8. Merge the PR, ensuring the linked issue closes automatically (e.g., using "Resolves #123").
-9. Delete the remote branch.
+1. **Verify Linked GitHub Issue First (Mandatory Pre-Flight):** Confirm the tracking issue exists on GitHub (`gh issue view <N>`). If no issue exists yet, stop and run Skill `05-ticket-management` (`gh issue create`) before opening the PR.
+2. Ensure you are on the correct branch (`<type>/<issue-number>-<short-description>`).
+3. Commit all changes cleanly using Conventional Commits.
+4. Push branch to remote (`git push -u origin HEAD`) and open a **Draft PR** early if work spans multiple sessions.
+5. Populate `.github/pull_request_template.md` fully — replace `[Issue Number]` with a real numeric reference (`Closes #<N>`, `Fixes #<N>`, `Resolves #<N>`, or `Refs #<N>`) so `.github/workflows/pr-policy.yml` passes on first run.
+6. Create the PR via GitHub CLI (`gh pr create --title "<type>(<scope>): <description>" --body-file <filled-template.md>`) and verify CI (`gh pr checks <PR> --watch`).
+7. Mark as **Ready for Review** when complete and run Skill `08-code-review` self-review.
+8. Address any feedback (pushing new commits or amending).
+9. Decide on merge strategy (usually **Squash and Merge** for features).
+10. Merge the PR, confirming the linked issue closes automatically via `Closes #<N>`.
+11. Delete the remote branch and fast-forward local `main`.
 
 ## 6. Merge Strategies
 - **Squash and Merge** (Default for PRs): Combines all feature branch commits into a single commit on `main`. Keeps history clean.
