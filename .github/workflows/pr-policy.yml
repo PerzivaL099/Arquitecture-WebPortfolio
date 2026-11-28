@@ -1,0 +1,48 @@
+name: Kass SDLC & Guardrail Policy Check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  policy-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Conventional Commit PR Title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! echo "$PR_TITLE" | grep -qE '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._-]+\))?!?: .{3,}'; then
+            echo "::error::PR title must follow Conventional Commits: <type>(<scope>): <description>"
+            echo "Received: $PR_TITLE"
+            exit 1
+          fi
+
+      - name: Validate Linked GitHub Issue Reference
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if ! echo "$PR_BODY" | grep -qiE '(closes|fixes|resolves|refs)[[:space:]]+#[0-9]+'; then
+            echo "::error::PR description must reference a GitHub Issue (e.g., 'Closes #12' or 'Refs #12')."
+            exit 1
+          fi
+
+      - name: Guardrail Check — Metadata-Only Supabase (ADR 006)
+        run: |
+          if grep -rnE 'supabase\.storage\.from\s*\(' --include='*.ts' --include='*.tsx' --include='*.js' --include='*.jsx' . 2>/dev/null; then
+            echo "::error::ADR 006 Guardrail Violation: Supabase Storage upload detected. Keep Supabase metadata-only."
+            exit 1
+          fi
+
+      - name: Guardrail Check — Never Cache /qr Permanently (ADR 004)
+        run: |
+          qr_files=$(find . -type f \( -path '*/qr/*' -o -name '*qr*route.*' \) \( -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.jsx' \) 2>/dev/null || true)
+          if [ -n "$qr_files" ]; then
+            if grep -nE '(\b301\b|permanent[[:space:]]*:[[:space:]]*true|permanentRedirect\s*\()' $qr_files; then
+              echo "::error::ADR 004 Guardrail Violation: Permanent 301 redirect detected in /qr route. Must use HTTP 307 + Cache-Control: no-store."
+              exit 1
+            fi
+          fi

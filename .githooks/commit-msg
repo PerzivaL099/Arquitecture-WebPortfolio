@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+# Enforced by agent-sdlc-brain (00-agent-setup)
+
+commit_msg_file="$1"
+first_line=$(head -n 1 "$commit_msg_file" | tr -d '\r')
+
+# Allow Git-generated merge/revert commits
+if echo "$first_line" | grep -qE '^(Merge |Revert ")'; then
+  exit 0
+fi
+
+pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._-]+\))?!?: .{3,}'
+
+if ! echo "$first_line" | grep -qE "$pattern"; then
+  echo "POLICY BLOCK: Commit message must follow Conventional Commits."
+  echo "  Received: $first_line"
+  echo "  Expected: <type>(<scope>): <description>"
+  echo "  Types:    feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert"
+  echo "  Example:  feat(auth): add session refresh endpoint"
+  exit 1
+fi
+
+exit 0

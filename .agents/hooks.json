@@ -1,0 +1,16 @@
+{
+  "kass-operational-guardrails": {
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/kass-guardrail-check.ps1",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
