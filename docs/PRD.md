@@ -1,8 +1,3 @@
----
-
-## 2. `docs/PRD.md`
-
-```markdown
 # Project Kass — Master Product Requirements Document (PRD)
 
 - **Project:** Kass Architecture Studio — Digital Magazine Portfolio & Unified Studio Portal
@@ -105,6 +100,42 @@ Every new project auto-seeds five standard architectural stages:
 - [ ] Unified `/admin` Studio Command Center and RLS-isolated `/portal` Client Portal
 - [ ] Automated Playwright E2E/RLS test suite and GitHub Actions ops workflows
 - [ ] Complete developer `README.md`, ADRs (`/docs/adr/`), and client Loom walkthrough videos
+
+### 6.1 MoSCoW Scope Boundary (Fixed $7,000 MXN MVP Guardrail)
+
+> Detailed requirement IDs (`FR-001`–`FR-024`, `NFR-001`–`NFR-014`), BDD/Gherkin Acceptance Criteria, and the Requirements Traceability Matrix live in [`docs/requirements/requirements-analysis.md`](./requirements/requirements-analysis.md).
+
+- **Must Have (Non-Negotiable MVP Launch Gate):**
+  - Public routes `/`, `/projects` (category filter), `/projects/[slug]` (desktop dual-page Verso/Recto spread, tablet swipe, mobile vertical unroll with zero horizontal overflow), `/about`, `/contact`.
+  - Embedded `/studio` Sanity v3 CMS with strict Verso/Recto `projectSpread` validation and `siteSettings` singleton.
+  - Interactive XSS-safe `<img>` zoom/pan lightbox for 2D vector blueprints (`ADR-006`).
+  - Dynamic `/qr` Edge route (`307 Temporary Redirect`, `Cache-Control: no-store`, UTM injection, `/` fallback) + print-ready vector QR files (SVG/EPS).
+  - `/contact` inquiry form persisting to Supabase `inquiries` with `sessionStorage` UTM attribution, honeypot/rate-limit guard, and non-blocking Resend alerts + prospect receipt.
+  - `/admin` Command Center (leads inbox, convert-to-project with 5-phase auto-seed, external `https://` deliverable link manager, internal financials/RFIs, meeting logs) and `/portal` Client Portal strictly isolated by PostgreSQL RLS (`client` can update only `client_signed_off` / `signed_off_at` and never sees `WIP`, `internal_financials`, or `contractor_rfis`).
+  - Custom Resend SMTP wired into Supabase Auth (SPF/DKIM/DMARC verified).
+  - Automated Playwright E2E/RLS suite (`magazine-responsive`, `qr-attribution`, `portal-rls-security`, `email-resilience`), Lighthouse CI gates (`LCP <= 2.0s`, `CLS < 0.05`, `Performance >= 90`), and GitHub Actions ops (`supabase-keepalive.yml`, `supabase-backup.yml`).
+- **Should Have (Included if Schedule Permits Within MVP):**
+  - Optional `NEXT_PUBLIC_GA_ID` Google Analytics 4 toggle alongside Vercel Web Analytics.
+  - Campaign query passthrough on `/qr?c=<campaign>` for print flyers/expos.
+  - Spread thumbnail strip and keyboard shortcut hints on desktop `/projects/[slug]`.
+- **Could Have (Post-MVP Enhancements — Tracked Separately):**
+  - Multi-language (ES/EN) editorial toggle on public portfolio spreads.
+  - Automated email digest reminders for overdue client sign-off milestones.
+  - Public press/editorial PDF issue export.
+- **Won't Have (Explicitly Out of Scope for Fixed-Fee MVP):**
+  - Binary file uploads (PDF/CAD/BIM/images) to Supabase Storage or PostgreSQL (`ADR-003` / `ADR-006` hard prohibition).
+  - Paid SaaS subscriptions or self-hosted VPS infrastructure (`ADR-000` `$0 MXN/month` baseline).
+  - Online payment processing / client invoicing checkout (SPEI/invoicing stays offline; `/admin` stores lightweight financial notes only).
+  - Real-time client chat/messaging threads or multi-architect team RBAC beyond `admin` + `client`.
+
+### 6.2 Project Definition of Done (DoD)
+
+A feature or user story is **Done** only when all of the following gates pass:
+1. Linked to a tracked GitHub Issue (`Closes #<N>`) and implemented on a Conventional branch (`feat/<N>-...`, `fix/<N>-...`).
+2. `npx tsc --noEmit` (zero errors), `npm run lint` (zero errors), and `npm run build` succeed cleanly.
+3. Unit, integration/RLS, and Playwright E2E tests covering its Gherkin Acceptance Criteria pass locally and in CI.
+4. All 6 Hard Architectural Guardrails in `GEMINI.md` and `ADR-000`–`ADR-007` are verified (zero live secrets, metadata-only Supabase, `/qr` `307 no-store`, non-blocking email, Core Web Vitals `LCP <= 2.0s` & `CLS < 0.05`).
+5. PR self-reviewed against `knowledge/checklists/pre-merge-checklist.md`, CI green (`policy-gates` + `ci.yml`), and relevant docs/`CHANGELOG.md` updated.
 
 ---
 
