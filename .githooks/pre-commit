@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+# Enforced by agent-sdlc-brain (00-agent-setup)
+
+branch=$(git symbolic-ref --short HEAD 2>/dev/null || echo "")
+
+if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+  if [ "$ALLOW_MAIN_COMMIT" != "1" ]; then
+    echo "POLICY BLOCK: Direct commits to '$branch' are blocked by SDLC policy."
+    echo "  -> Create a feature branch: git checkout -b feat/<issue-number>-<short-description>"
+    echo "  -> Intentional override (bootstrap/emergency only): ALLOW_MAIN_COMMIT=1 git commit ..."
+    exit 1
+  fi
+fi
+
+# Prevent staging .env files (excluding .env.example / .env.sample / .env.template)
+staged_env=$(git diff --cached --name-only | grep -E '(^|/)\.env(\..+)?$' | grep -vE '\.env\.(example|sample|template)$' || true)
+if [ -n "$staged_env" ]; then
+  echo "SECURITY BLOCK: Refusing to commit environment secret file(s):"
+  echo "$staged_env"
+  exit 1
+fi
+
+exit 0
